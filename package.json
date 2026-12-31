@@ -1,0 +1,44 @@
+{
+  "name": "filesure-story",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint src tests",
+    "test:browser": "node tests/browser.mjs",
+    "sync:sample": "node -e \"const fs=require('node:fs');fs.mkdirSync('public',{recursive:true});fs.copyFileSync('data/filings.json','public/filings.json')\"",
+    "predev": "npm run sync:sample",
+    "prebuild": "npm run sync:sample"
+  },
+  "dependencies": {
+    "zod": "4.4.3",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "0.577.0",
+    "recharts": "3.8.1",
+    "react-is": "19.2.6",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "typescript": "6.0.3",
+    "vite": "8.0.14",
+    "vitest": "4.1.11",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@tailwindcss/postcss": "4.2.2",
+    "tailwindcss": "4.2.2",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "@playwright/test": "1.60.0"
+  },
+  "overrides": {
+    "@rolldown/pluginutils": "1.1.1"
+  }
+}
