@@ -26,6 +26,38 @@ A single-page, independent assessment project for the [FileSure fictional filing
 
 The server reads the bundled JSON during the build and generates the initial report. Opening a local JSON file runs the same processing code in the browser. Uploaded files stay in the browser.
 
+### Application architecture
+
+The initial report is pre-rendered by Next.js. The upload control runs the same domain logic locally, and both paths produce the same report model.
+
+```mermaid
+flowchart TD
+  A["Bundled filings JSON"] --> B["Next.js server page"]
+  B --> C["Pure TypeScript pipeline"]
+  D["Local JSON upload"] --> C
+  C --> E["Report view model"]
+  E --> F["React report"]
+  F --> G["Charts and financial table"]
+  F --> H["Timeline and source evidence"]
+  F --> I["Insights and quality findings"]
+```
+
+### Filing-processing flow
+
+Validation isolates malformed rows. Reconciliation retains source references so readers can inspect the basis of a figure or warning.
+
+```mermaid
+flowchart TD
+  A["Unknown JSON"] --> B["Zod validation"]
+  B -->|Invalid dataset| X["Error state"]
+  B -->|Usable records| C["Normalize dates and units"]
+  C --> D["Resolve duplicates and revisions"]
+  D --> E["Aggregate financial years"]
+  E --> F["Detect quality and chronology issues"]
+  F --> G["Generate evidence-linked story"]
+  G --> H["Report view model"]
+```
+
 1. **Validate** the dataset and each filing independently. Preserve usable records when a row fails.
 2. **Normalize** supported dates and currency units, retaining source values and row references.
 3. **Resolve** equivalent duplicates and explicit revisions. Flag conflicting records and withhold disputed figures.
