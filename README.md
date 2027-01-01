@@ -11,6 +11,38 @@ A single-page, independent assessment project for the [FileSure fictional filing
 3. Open FY 2021–22 in the timeline to compare the original and revised financial results. Open the loan finding to see why the balance is unknown.
 4. Choose **Open JSON** to inspect another dataset. A nonempty JSON file up to 2 MiB and 10,000 rows is processed in this browser. Reset restores the sample.
 
+## Technology stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Application | Next.js App Router, React, TypeScript | Pre-render the sample report and provide interactive controls |
+| Styling | Tailwind CSS, local Card primitive, Lucide React | Responsive layout and accessible controls |
+| Charts | Recharts | Revenue and profit/loss visualizations with a table alternative |
+| Data | Zod and pure TypeScript | Validate, reconcile and explain filings deterministically |
+| Verification | Vitest, ESLint, TypeScript, Playwright | Unit, regression, static and browser checks |
+| Hosting | Vercel | Public production deployment |
+
+## Architecture and project flow
+
+The server reads the bundled JSON during the build and generates the initial report. Opening a local JSON file runs the same processing code in the browser. Uploaded files stay in the browser.
+
+1. **Validate** the dataset and each filing independently. Preserve usable records when a row fails.
+2. **Normalize** supported dates and currency units, retaining source values and row references.
+3. **Resolve** equivalent duplicates and explicit revisions. Flag conflicting records and withhold disputed figures.
+4. **Aggregate** financial years and calculate margins and adjacent-year growth where valid.
+5. **Review** chronology, missing periods and unusual reported movements. Findings link to original records.
+6. **Present** the company summary, insights, charts, timeline and data-quality findings.
+
+| Folder | Responsibility |
+|---|---|
+| `src/domain/` | Pure validation, reconciliation, calculations, findings and story generation |
+| `src/presentation/` | Decode input and prepare the report view model |
+| `src/components/` | Report, charts, history, evidence and upload controls |
+| `src/app/` | Next.js page, layout and styles |
+| `data/` | Original fictional dataset |
+| `tests/` | Unit, regression and browser checks |
+| `docs/` | Audit, architecture, AI steering and QA records |
+
 ## Local setup
 
 Use Node.js 24 and npm. No API keys, database or environment variables are required.
