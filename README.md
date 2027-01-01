@@ -2,7 +2,7 @@
 
 A single-page, independent assessment project for the [FileSure fictional filings dataset](https://careers.filesure.in/public/data/filings.json). The first screen answers what the company reported most recently. The timeline and evidence viewer explain how it got there and which comparisons need checking.
 
-**Deployment** · No public deployment has been verified yet. The production build runs locally with the steps below.
+[Open the live Company Story](https://filesure-company-story-tau-three.vercel.app)
 
 ## What to try
 
